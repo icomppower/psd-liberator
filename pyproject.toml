@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psd-liberator"
+version = "0.1.0"
+description = "Free layered Photoshop files: PSD to OpenRaster (.ora), per-layer PNGs and a JSON manifest."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["psd-tools>=1.9", "Pillow>=10"]
+
+[project.scripts]
+psd-liberator = "psd_liberator.cli:main"
+
+[tool.setuptools]
+packages = ["psd_liberator"]
