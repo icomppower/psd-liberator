@@ -56,6 +56,12 @@
   .spin { display:inline-block; width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--sun); border-radius:50%; animation:s .8s linear infinite; vertical-align:-2px; margin-right:6px; }
   @keyframes s { to { transform:rotate(360deg); } }
 
+  .samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:0 0 26px; }
+  .sample { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:14px; }
+  .sample b { display:block; font-size:15px; }
+  .sample span { display:block; color:var(--mute); margin:2px 0 8px; }
+  .sample div { display:flex; gap:14px; }
+  .sample button, .sample a { background:none; border:none; padding:0; color:var(--sun); font:inherit; font-weight:600; cursor:pointer; text-decoration:underline; }
   h2 { font-size:26px; margin:54px 0 12px; letter-spacing:-.01em; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
@@ -83,7 +89,13 @@
   </div>
   <input id="file" type="file" accept=".psd,.psb" multiple>
   <p class="private"><b>●</b> Runs entirely in your browser. Your files are never uploaded.</p>
-  <p class="demo">No PSD handy? <button id="demoBtn" type="button">Try the sample poster</button></p>
+  <p class="demo">No PSD handy? <button id="demoBtn" type="button">Try the sample poster</button> or pick a sample below.</p>
+  <div class="samples">
+    <div class="sample"><b>Poster</b><span>Groups, hidden layer, multiply, 63% glow · 6.6 MB</span><div><button type="button" data-try="poster.psd">Try</button><a href="poster.psd" download>Download</a></div></div>
+    <div class="sample"><b>Gig flyer</b><span>Nested groups, screen blend, 40% stripes, hidden old date · 4.7 MB</span><div><button type="button" data-try="samples/flyer.psd">Try</button><a href="samples/flyer.psd" download>Download</a></div></div>
+    <div class="sample"><b>App icon</b><span>Multiply shadow, screen gloss, hidden badge · 3.4 MB</span><div><button type="button" data-try="samples/app-icon.psd">Try</button><a href="samples/app-icon.psd" download>Download</a></div></div>
+    <div class="sample"><b>Sale banner</b><span>Pattern overlay, badge group, hidden old discount · 3.2 MB</span><div><button type="button" data-try="samples/sale-banner.psd">Try</button><a href="samples/sale-banner.psd" download>Download</a></div></div>
+  </div>
 
   <h2>See it in action</h2>
   <video src="demo.mp4" autoplay muted loop playsinline controls style="width:100%;border-radius:12px;border:1px solid var(--line)"></video>
@@ -345,6 +357,15 @@ drop.addEventListener("drop", e => handleFiles([...e.dataTransfer.files].filter(
 document.addEventListener("dragover", e => e.preventDefault());
 document.addEventListener("drop", e => e.preventDefault());
 
+async function trySample(path) {
+  try {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(r.status);
+    await handle(new File([await r.blob()], path.split("/").pop()));
+    $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { console.error(e); }
+}
+document.querySelectorAll("[data-try]").forEach(b => b.addEventListener("click", () => trySample(b.dataset.try)));
 $("#demoBtn").addEventListener("click", async () => {
   try {
     const r = await fetch("poster.psd");
