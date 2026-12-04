@@ -3,6 +3,9 @@
 **You can cancel Adobe. Your files should be able to leave too.**
 
 ### ▶ Use it in your browser: **[icomppower.github.io/psd-liberator](https://icomppower.github.io/psd-liberator/)**
+
+[![PSD Liberator demo](docs/demo.gif)](https://icomppower.github.io/psd-liberator/)
+
 Drop a `.psd`, download the `.ora` or PNG layers. Runs entirely in your browser; nothing is uploaded. The command-line version below is for batch jobs and the highest fidelity (it renders layer effects).
 
 `psd-liberator` turns a layered Photoshop file into open formats you can keep forever:
