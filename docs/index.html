@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>psd-liberator: your files are yours</title>
+<meta name="description" content="Free layered Photoshop files into open formats: OpenRaster for Krita, PNG layers and a JSON manifest. Local, open source, no account.">
+<style>
+  :root { --bg:#0e0a1f; --ink:#f4f1ff; --mute:#a99fc9; --pink:#ff3c5a; --sun:#ffc62a; --card:#1a1433; --line:#2c2450; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  a { color:var(--sun); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 22px; }
+  header { padding:72px 0 40px; }
+  .tag { font:13px ui-monospace,Menlo,monospace; color:var(--mute); letter-spacing:.04em; }
+  h1 { font-size:clamp(40px,8vw,84px); line-height:1; margin:14px 0 18px; letter-spacing:-.03em; }
+  h1 span { color:var(--pink); }
+  .lede { font-size:20px; color:var(--mute); max-width:640px; }
+  .lede b { color:var(--ink); }
+  pre { background:#06040f; border:1px solid var(--line); border-radius:10px; padding:16px 18px; overflow-x:auto; font:14px/1.55 ui-monospace,Menlo,monospace; color:#d9d3f5; }
+  pre .ok { color:#6ee7a8; } pre .c { color:#6f6694; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 8px; }
+  .btn { display:inline-block; padding:12px 18px; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid var(--line); color:var(--ink); }
+  .btn.primary { background:var(--pink); border-color:var(--pink); color:#fff; }
+  figure { margin:40px 0; }
+  figure img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  figcaption { color:var(--mute); font-size:14px; margin-top:10px; }
+  h2 { font-size:28px; margin:56px 0 14px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--mute); font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:10px 0; }
+  .stat b { display:block; font-size:38px; color:var(--sun); line-height:1.1; }
+  .stat span { color:var(--mute); font-size:14px; }
+  footer { margin:72px 0 40px; color:var(--mute); font-size:14px; border-top:1px solid var(--line); padding-top:22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">// punk software · adversarial portability</div>
+    <h1>Your files<br><span>are yours.</span></h1>
+    <p class="lede">You can cancel Adobe. <b>Your files should be able to leave too.</b> psd-liberator turns layered Photoshop files into open formats that any tool can read: no account, no cloud, no subscription.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/icomppower/psd-liberator">View on GitHub</a>
+      <a class="btn" href="https://github.com/icomppower/psd-liberator#install">Install</a>
+    </div>
+  </header>
+
+<pre><span class="c">$ pip install git+https://github.com/icomppower/psd-liberator</span>
+$ psd-liberator poster.psd
+<span class="ok">✓</span> poster.psd → poster.ora, poster_layers/  [7 layers, 1 groups, 0 text, 0 rasterized, 0 skipped]</pre>
+
+  <figure>
+    <img src="before-after.png" alt="A layered poster PSD on the left and the converted OpenRaster file rendered by Krita on the right, visually identical">
+    <figcaption>Left: <code>poster.psd</code>. Right: the converted <code>.ora</code>, opened and rendered by Krita, with the same layers, names, blend modes and hidden layers.</figcaption>
+  </figure>
+
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card"><h3>.ora (OpenRaster)</h3><p>An open layered format. Opens in Krita, MyPaint and GIMP 3 with groups, opacity, visibility and blend modes intact.</p></div>
+    <div class="card"><h3>PNG per layer</h3><p>Every layer as a plain image file. Usable anywhere, forever.</p></div>
+    <div class="card"><h3>manifest.json</h3><p>The whole layer stack as data: positions, blend modes, and the actual words from text layers.</p></div>
+  </div>
+
+  <h2>Tested, not hoped</h2>
+  <div class="stats">
+    <div class="stat"><b>368 / 368</b><span>sample PSD/PSB files converted, no errors</span></div>
+    <div class="stat"><b>145</b><span>of 218 normal-blend files match pixel for pixel</span></div>
+    <div class="stat"><b>0.13</b><span>mean pixel difference, Krita vs. PSD (0–255)</span></div>
+  </div>
+  <p style="color:var(--mute)">Tested against the full <code>psd-tools</code> test suite: 8/16/32-bit color, RGB/CMYK/grayscale, PSD and PSB. Every compromise is printed as a warning, so nothing gets lost silently.</p>
+
+  <h2>What comes across</h2>
+  <table>
+    <tr><th>Photoshop</th><th>Output</th></tr>
+    <tr><td>Pixel layers, groups, names, positions</td><td>Preserved exactly</td></tr>
+    <tr><td>Opacity, visibility, blend modes</td><td>Preserved / mapped to open blend modes</td></tr>
+    <tr><td>Text layers</td><td>Rasterized, plus the text and fonts saved as data</td></tr>
+    <tr><td>Shapes, fills, smart objects, masks, effects</td><td>Rendered into the layer's pixels</td></tr>
+    <tr><td>Adjustment layers, clipping masks</td><td>Recorded in the manifest with a warning</td></tr>
+  </table>
+
+  <footer>
+    Open source (MIT). Built at Imbue's Punk Software Hack Night: Consumer Rights, Dec 3 2026. #punksoftware
+  </footer>
+</div>
+</body>
+</html>

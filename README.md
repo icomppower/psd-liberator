@@ -21,7 +21,7 @@ $ psd-liberator poster.psd
 ## Install
 
 ```bash
-pip install git+https://github.com/<you>/psd-liberator
+pip install git+https://github.com/icomppower/psd-liberator
 # or, from a clone
 pip install -e .
 ```
